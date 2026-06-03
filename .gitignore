@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+src/main/resources/db.properties
+src/main/webapp/uploads/avatars/*
+src/main/webapp/uploads/posts/*
+!src/main/webapp/uploads/.gitkeep
+!src/main/webapp/uploads/avatars/.gitkeep
+!src/main/webapp/uploads/posts/.gitkeep
+gi

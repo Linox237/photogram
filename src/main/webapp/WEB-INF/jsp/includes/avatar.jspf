@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:choose>
+    <c:when test="${not empty avatarPath}">
+        <img src="${pageContext.request.contextPath}${avatarPath}" alt="" class="${avatarClass}">
+    </c:when>
+    <c:otherwise>
+        <div class="avatar-placeholder ${avatarClass}">${initial}</div>
+    </c:otherwise>
+</c:choose>

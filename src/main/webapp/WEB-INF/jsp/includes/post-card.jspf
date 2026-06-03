@@ -1,0 +1,35 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<article class="card feed-item">
+    <div class="post-header">
+        <c:set var="avatarPath" value="${post.authorAvatarPath}"/>
+        <c:set var="avatarClass" value="avatar"/>
+        <c:set var="initial" value="${fn:substring(post.authorUsername, 0, 1)}"/>
+        <%@ include file="avatar.jspf" %>
+        <a href="${pageContext.request.contextPath}/profile?username=${post.authorUsername}" class="name">
+            ${post.authorPublicName}
+        </a>
+    </div>
+    <a href="${pageContext.request.contextPath}/post?id=${post.id}">
+        <img class="post-image" src="${pageContext.request.contextPath}${post.imagePath}" alt="Публикация">
+    </a>
+    <div class="post-actions">
+        <c:if test="${not empty sessionScope.currentUser}">
+            <form class="like-form" method="post" action="${pageContext.request.contextPath}/like">
+                <input type="hidden" name="postId" value="${post.id}">
+                <input type="hidden" name="redirect" value="${pageContext.request.requestURI}${not empty pageContext.request.queryString ? '?' : ''}${pageContext.request.queryString}">
+                <button type="submit" class="like-btn ${post.likedByCurrentUser ? 'liked' : ''}" title="Лайк">&#10084;</button>
+            </form>
+        </c:if>
+        <div class="post-stats">${post.likesCount} отметок «Нравится»</div>
+        <c:if test="${not empty post.caption}">
+            <div class="post-caption">
+                <strong>${post.authorPublicName}</strong> ${post.caption}
+            </div>
+        </c:if>
+        <c:if test="${post.commentsCount > 0}">
+            <a href="${pageContext.request.contextPath}/post?id=${post.id}">Комментарии (${post.commentsCount})</a>
+        </c:if>
+    </div>
+</article>
